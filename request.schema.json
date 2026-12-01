@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "page_width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+    },
+    "page_height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+    },
+    "gutter": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64
+    },
+    "sprites": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          }
+        },
+        "required": [
+          "id",
+          "width",
+          "height"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "page_width",
+    "page_height",
+    "gutter",
+    "sprites"
+  ],
+  "additionalProperties": false
+}
